@@ -4,6 +4,11 @@
 	width: 100%;
 }
 
+html,
+body {
+	scroll-snap-type: none !important;
+}
+
 .scroll {
 	--start: 0;
 	--end: 360;
