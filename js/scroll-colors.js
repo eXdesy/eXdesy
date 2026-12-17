@@ -1,4 +1,4 @@
-/* SCROLL COLORS */
+/* SCROLL COLORS 
 function initScrollColors() {
   if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
     return;
@@ -43,3 +43,4 @@ if (document.readyState === 'loading') {
 } else {
   initScrollColors();
 }
+*/
