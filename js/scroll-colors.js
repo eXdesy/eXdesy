@@ -1,5 +1,5 @@
 /* SCROLL COLORS */
-window.addEventListener('DOMContentLoaded', () => {
+function initScrollColors() {
   if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
     return;
   }
@@ -36,4 +36,10 @@ window.addEventListener('DOMContentLoaded', () => {
     animation: dimmer,
     scrub: 0.25,
   });
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initScrollColors, { once: true });
+} else {
+  initScrollColors();
+}
