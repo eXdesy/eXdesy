@@ -285,7 +285,8 @@ Promise.all([
 ]).then(() => {
 	if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
 		gsap.registerPlugin(ScrollTrigger);
-		ScrollTrigger.config({ ignoreMobileResize: true });
+			// Avoid ScrollTrigger refreshes on mobile browser chrome resizing.
+			ScrollTrigger.config({ ignoreMobileResize: true, autoRefreshEvents: "visibilitychange,DOMContentLoaded,load" });
 
 		if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 			const revealTargets = [
@@ -317,6 +318,6 @@ Promise.all([
 			});
 		}
 
-		ScrollTrigger.refresh();
+		// Triggers are measured on creation; a late refresh can jump mobile scroll position.
 	}
 });
