@@ -285,6 +285,7 @@ Promise.all([
 ]).then(() => {
 	if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
 		gsap.registerPlugin(ScrollTrigger);
+		ScrollTrigger.config({ ignoreMobileResize: true });
 
 		if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 			const revealTargets = [

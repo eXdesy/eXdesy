@@ -5,6 +5,7 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
   const items = gsap.utils.toArray('.scroll ul li');
   const scrollArea = document.querySelector('.scroll');
 
