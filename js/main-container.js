@@ -282,3 +282,48 @@ loadWorksFromXML("xml/works.xml"),
 loadInsightsFromXML("xml/insights.xml"),
 loadOpinionsFromXML("xml/opinions.xml")
 
+
+Promise.all([
+	loadAboutMeFromXML("xml/aboutMe.xml"),
+	loadAwardsStudiesFromXML("xml/awardsStudies.xml"),
+	loadWorksFromXML("xml/works.xml"),
+	loadInsightsFromXML("xml/insights.xml"),
+	loadOpinionsFromXML("xml/opinions.xml")
+]).then(() => {
+	if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+		gsap.registerPlugin(ScrollTrigger);
+		ScrollTrigger.config({ ignoreMobileResize: true });
+
+		if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+			const revealTargets = [
+				".aboutMe-content p",
+				".awards-content-description",
+				".work-card",
+				".insights-content-description",
+				".opinions",
+				".talk-section .talk-hub"
+			];
+
+			revealTargets.forEach(selector => {
+				const elements = gsap.utils.toArray(selector);
+				if (elements.length === 0) return;
+
+				gsap.from(elements, {
+					y: 32,
+					opacity: 0,
+					duration: 0.7,
+					stagger: 0.1,
+					ease: "power3.out",
+					clearProps: "transform,opacity",
+					scrollTrigger: {
+						trigger: elements[0],
+						start: "top 88%",
+						once: true
+					}
+				});
+			});
+		}
+
+		ScrollTrigger.refresh();
+	}
+});
