@@ -276,63 +276,9 @@ function updateQuote(quote) {
 
 /* INIT */
 createLogoSlider();
-Promise.all([
-	loadAboutMeFromXML("xml/aboutMe.xml"),
-	loadAwardsStudiesFromXML("xml/awardsStudies.xml"),
-	loadWorksFromXML("xml/works.xml"),
-	loadInsightsFromXML("xml/insights.xml"),
-	loadOpinionsFromXML("xml/opinions.xml")
-]).then(() => {
-	if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
-		gsap.registerPlugin(ScrollTrigger);
-		ScrollTrigger.config({ ignoreMobileResize: true });
+loadAboutMeFromXML("xml/aboutMe.xml"),
+loadAwardsStudiesFromXML("xml/awardsStudies.xml"),
+loadWorksFromXML("xml/works.xml"),
+loadInsightsFromXML("xml/insights.xml"),
+loadOpinionsFromXML("xml/opinions.xml")
 
-		const scrollArea = document.querySelector(".scroll");
-		const items = scrollArea?.querySelectorAll("ul li");
-		if (scrollArea && items.length > 0) {
-			gsap.set(items, { opacity: i => (i !== 0 ? 0.25 : 1) });
-			const dimmer = gsap.timeline()
-				.to(Array.from(items).slice(1), { opacity: 1, stagger: 0.5 })
-				.to(Array.from(items).slice(0, -1), { opacity: 0.25, stagger: 0.5 }, 0);
-			ScrollTrigger.create({
-				trigger: scrollArea,
-				start: "top center",
-				end: "bottom center",
-				animation: dimmer,
-				scrub: 0.25
-			});
-		}
-
-		if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-			const revealTargets = [
-				".aboutMe-content p",
-				".awards-content-description",
-				".work-card",
-				".insights-content-description",
-				".opinions",
-				".talk-section .talk-hub"
-			];
-
-			revealTargets.forEach(selector => {
-				const elements = gsap.utils.toArray(selector);
-				if (elements.length === 0) return;
-
-				gsap.from(elements, {
-					y: 32,
-					opacity: 0,
-					duration: 0.7,
-					stagger: 0.1,
-					ease: "power3.out",
-					clearProps: "transform,opacity",
-					scrollTrigger: {
-						trigger: elements[0],
-						start: "top 88%",
-						once: true
-					}
-				});
-			});
-		}
-
-		ScrollTrigger.refresh();
-	}
-});
