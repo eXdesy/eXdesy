@@ -2,211 +2,260 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<meta name="description" content="Future from the past">
-	<meta name="keyword" content="eXdesy, About me">
-	<meta name="lenguage" content="ES">
+	<meta name="description" content="eXdesy — Future from the past. Programmer, web designer, and developer.">
+	<meta name="keywords" content="eXdesy, web design, software engineer, portfolio, game development">
 	<meta name="author" content="exdesy.design@gmail.com">
-	<meta name="robots" content="index.follow">
-	<meta name="revised" content="Monday, March, 06, 2023, 19:03">
+	<meta name="robots" content="index, follow">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta http-equiv="X-UA-Compatible" content="IE-edge, chrome1">
-	<meta http-equiv="refresh" content="300; URL=index.html">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 
-	<title>eXdesy</title>
-	<link rel="shortcut icon" href="img/logo.ico">
-  <!-- ------------------------------  LIBRARY  ------------------------------ -->	
+	<title>eXdesy — Portfolio</title>
+	<link rel="shortcut icon" href="img/Logo.ico">
+
+	<!-- Libraries -->
 	<script src="libs/gsap/gsap.min.js" defer></script>
 	<script src="libs/gsap/ScrollTrigger.min.js" defer></script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.3/TweenMax.min.js"></script>
-	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <!-- ------------------------------  STYLES  ------------------------------ -->
-	<link href="css/scroll-colors.css" rel="stylesheet" type="text/css"/>
-	<link href="css/index.css" rel="stylesheet" type="text/css"/>
-	<link href="css/home.css" rel="stylesheet" type="text/css"/>
-	<link href="css/about-me.css" rel="stylesheet" type="text/css"/>
-	<link href="css/awards.css" rel="stylesheet" type="text/css"/>
-	<link href="css/works.css" rel="stylesheet" type="text/css"/>
-	<link href="css/insights.css" rel="stylesheet" type="text/css"/>
-	
+
+	<!-- Styles -->
+	<link href="css/index.css" rel="stylesheet" type="text/css">
+	<link href="css/home.css" rel="stylesheet" type="text/css">
+	<link href="css/about-me.css" rel="stylesheet" type="text/css">
+	<link href="css/awards.css" rel="stylesheet" type="text/css">
+	<link href="css/works.css" rel="stylesheet" type="text/css">
+	<link href="css/insights.css" rel="stylesheet" type="text/css">
+	<link href="css/scroll-colors.css" rel="stylesheet" type="text/css">
+
+	<!-- Scripts -->
 	<script type="module" src="js/scroll-colors.js"></script>
-	<script type="text/javascript" src="js/main-container.js" defer></script>
-	<script type="text/javascript" src="js/nav-container.js" defer></script>
+	<script src="js/main-container.js" defer></script>
+	<script src="js/nav-container.js" defer></script>
 </head>
 <body>
-	<div class="wrapper">
-		<div class="content">
-			<header>
-				<nav>
-					<div class="nav-menu">
-						<a href="index.html">eXdesy</a>
-						<div class="nav-menu-wrapper">
-							<button id="temaToggle" class="theme-toggle-button">☀️</button>
-							<button class="nav-menu-wrapper-button" onclick="scrollToTalk()">
-								<div class="nav-menu-wrapper-button-text">LETS TALK ;)</div>
-								<div class="nav-menu-wrapper-button-letters">
-									<span>L</span>
-									<span>E</span>
-									<span>T</span>
-									<span>S</span>
-									<span>&nbsp;</span>
-									<span>T</span>
-									<span>A</span>
-									<span>L</span>
-									<span>K</span>
-								</div>
-							</button>
-							<div class="nav-menu-wrapper-toggle" id="navMenuWrapperToggle">
-								<span class="nav-menu-wrapper-toggle-bar top"></span>
-								<span class="nav-menu-wrapper-toggle-bar middle"></span>
-								<span class="nav-menu-wrapper-toggle-bar bottom"></span>
-							</div>
-						</div>
-					</div>
-				</nav>
-				<div class="nav-menu-content">
-					<ul class="nav-menu-content-list">
-						<li>
-							<a href="#home">
-								<span class="nav-menu-content-list-left">
-									<span class="nav-menu-content-list-left-text">Home</span>
-									<span class="nav-menu-content-list-left-index">(01)</span>
-								</span>
-								<span class="nav-menu-content-list-arrow">→</span>
-							</a>
-						</li>
-						<li>
-							<a href="#aboutMe">
-								<span class="nav-menu-content-list-left">
-									<span class="nav-menu-content-list-left-text">About Me</span>
-									<span class="nav-menu-content-list-left-index">(02)</span>
-								</span>
-								<span class="nav-menu-content-list-arrow">→</span>
-							</a>
-						</li>
-						<li>
-							<a href="#works">
-								<span class="nav-menu-content-list-left">
-									<span class="nav-menu-content-list-left-text">Works</span>
-									<span class="nav-menu-content-list-left-index">(03)</span>
-								</span>
-								<span class="nav-menu-content-list-arrow">→</span>
-							</a>
-						</li>
-						<li>
-							<a href="#insights">
-								<span class="nav-menu-content-list-left">
-									<span class="nav-menu-content-list-left-text">Insights</span>
-									<span class="nav-menu-content-list-left-index">(04)</span>
-								</span>
-								<span class="nav-menu-content-list-arrow">→</span>
-							</a>
-						</li>
-					</ul>
-				</div>
-				<div class="nav-menu-content-overlay"></div>
-			</header>
-			<main>
-
-				<div class="home" id="home">
-					<div class="home-title">
-						<h1>eXdesy</h1>
-						<h2>Future from the past</h2>
-					</div>
-					<div class="home-photo">
-						<img src="img/hero.PNG" alt="Main photo 1">
-					</div>
-				</div>
-
-				<div class="aboutMe" id="aboutMe">
-					<div class="aboutMe-title">
-						<h2>About Me.</h2>
-						<span class="aboutMe-title-index">(02)</span>
-					</div>
-					<div class="aboutMe-content"></div>
-				</div>
-
-				<div class="logos"></div>
-
-				<div class="awards">
-					<div class="awards-title">
-						<h2>Awards & Studies.</h2>
-						<div class="awards-title-photo">
-							<img src="img/hero2.PNG" alt="Main photo 2">
-						</div>	
-					</div>
-					<div class="awards-content"></div>
-				</div>
-
-				<div class="works" id="works">
-					<div class="works-title">
-						<div class="works-title-left">
-							<h2>Lastest Works.</h2>
-							<span class="works-title-index">(03)</span>	
-						</div>
-						<a href="https://github.com/eXdesy" class="works-title-arrow">All Works →</a>
-					</div>
-					<div class="works-content"></div>
-				</div>
-
-				<div class="opinions">
-					<div class="opinion-quote" id="opinionQuote"></div>
-					<div class="opinions-slider" id="opinionsSlider"></div>
-				</div>
-
-				<div class="insights" id="insights">
-					<div class="insights-title">
-						<div class="insights-title-left">
-							<h2>Insights.</h2>
-							<span class="insights-title-index">(04)</span>	
-						</div>
-						<a href="https://github.com/eXdesy" class="insights-title-arrow">All Insights →</a>
-					</div>
-					<div class="insights-content"></div>
-				</div>
-
-				<div class="scroller">
-					<section class="scroll fluid">
-						<h2>eXdesy can&nbsp;</h2>
-						<ul style="--count: 10">
-							<li style="--i: 0">prompt.</li>
-							<li style="--i: 1">solve.</li>
-							<li style="--i: 2">design.</li>
-							<li style="--i: 3">develop.</li>
-							<li style="--i: 4">debug.</li>
-							<li style="--i: 5">optimize.</li>
-							<li style="--i: 6">create.</li>
-							<li style="--i: 7">innovate.</li>
-							<li style="--i: 8">inspire.</li>
-							<li style="--i: 9">do it.</li>
-						</ul>
-					</section>
-					<section id="talk">
-						<form class="form" id="talkForm">
-							<div class="title">LETS TALK ;)</div>
-							<input type="email" name="email" placeholder="Your email" class="input" required>
-							<textarea name="message" placeholder="Your message" required></textarea>
-							<button type="submit">Submit</button>
-						</form>
-					</section>
-				</div>
-
-			</main>
-			<footer>
-				<div class="footer" id="footer">
-					<ul>
-						<h2>Network</h2>
-						<a href="https://www.instagram.com/exdesy.design/"><img src="img/instagram.png" alt="Instagram"> Instagram</p></a>
-						<a href="https://github.com/eXdesy"><img src="img/github.png" alt="GiHub"> GiHub</p></a>
-						<a href="https://www.behance.net/exdesydesign"><img src="img/behance.png" alt="Behance"> Behance</p></a>
-					</ul>
-					<ul>
-						<h2>Contact</h2>
-						<a href="mailto:exdesy.design@gmail.com"><p>exdesy.design@gmail.com</p></a>
-					</ul>
-				</div>
-				<div class="copyright"><a href="index.html">© eXdesy</a></div>
-			</footer>
-		</div>
+	<div class="ambient-bg" aria-hidden="true">
+		<div class="ambient-orb orb-1"></div>
+		<div class="ambient-orb orb-2"></div>
+		<div class="ambient-orb orb-3"></div>
+		<div class="ambient-grid"></div>
 	</div>
-	</body>
+	<div class="cursor-glow" aria-hidden="true"></div>
+	<div class="scroll-progress" aria-hidden="true"></div>
+
+	<header class="site-header">
+		<nav class="nav-bar" aria-label="Main navigation">
+			<div class="nav-menu">
+				<a href="#home" class="nav-logo">eXdesy</a>
+				<div class="nav-menu-wrapper">
+					<a href="#talk" class="nav-menu-wrapper-button">
+						<span class="nav-menu-wrapper-button-text">LETS TALK ;)</span>
+						<span class="nav-menu-wrapper-button-letters" aria-hidden="true">
+							<span>L</span><span>E</span><span>T</span><span>S</span><span>&nbsp;</span><span>T</span><span>A</span><span>L</span><span>K</span>
+						</span>
+					</a>
+					<button class="nav-menu-wrapper-toggle" id="navMenuWrapperToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navMenuContent">
+						<span class="nav-menu-wrapper-toggle-bar top"></span>
+						<span class="nav-menu-wrapper-toggle-bar middle"></span>
+						<span class="nav-menu-wrapper-toggle-bar bottom"></span>
+					</button>
+				</div>
+			</div>
+		</nav>
+
+		<div class="nav-menu-content" id="navMenuContent" aria-hidden="true">
+			<ul class="nav-menu-content-list">
+				<li>
+					<a href="#home">
+						<span class="nav-menu-content-list-left">
+							<span class="nav-menu-content-list-left-text">Home</span>
+							<span class="nav-menu-content-list-left-index">(01)</span>
+						</span>
+						<span class="nav-menu-content-list-arrow" aria-hidden="true">→</span>
+					</a>
+				</li>
+				<li>
+					<a href="#aboutMe">
+						<span class="nav-menu-content-list-left">
+							<span class="nav-menu-content-list-left-text">About Me</span>
+							<span class="nav-menu-content-list-left-index">(02)</span>
+						</span>
+						<span class="nav-menu-content-list-arrow" aria-hidden="true">→</span>
+					</a>
+				</li>
+				<li>
+					<a href="#works">
+						<span class="nav-menu-content-list-left">
+							<span class="nav-menu-content-list-left-text">Works</span>
+							<span class="nav-menu-content-list-left-index">(03)</span>
+						</span>
+						<span class="nav-menu-content-list-arrow" aria-hidden="true">→</span>
+					</a>
+				</li>
+				<li>
+					<a href="#insights">
+						<span class="nav-menu-content-list-left">
+							<span class="nav-menu-content-list-left-text">Insights</span>
+							<span class="nav-menu-content-list-left-index">(04)</span>
+						</span>
+						<span class="nav-menu-content-list-arrow" aria-hidden="true">→</span>
+					</a>
+				</li>
+				<li>
+					<a href="#talk">
+						<span class="nav-menu-content-list-left">
+							<span class="nav-menu-content-list-left-text">Contact</span>
+							<span class="nav-menu-content-list-left-index">(05)</span>
+						</span>
+						<span class="nav-menu-content-list-arrow" aria-hidden="true">→</span>
+					</a>
+				</li>
+			</ul>
+		</div>
+		<div class="nav-menu-content-overlay"></div>
+	</header>
+
+	<div class="wrapper">
+		<main>
+			<section class="home" id="home" aria-label="Hero">
+				<div class="home-title">
+					<div class="hero-badge">
+						<span class="hero-badge-dot" aria-hidden="true"></span>
+						<span>Open for creative &amp; dev projects</span>
+					</div>
+					<h1>eXdesy</h1>
+					<h2>Future from the past</h2>
+					<div class="hero-actions">
+						<a href="#works" class="pill-button pill-button-accent">Explore Works →</a>
+						<a href="#talk" class="pill-button pill-button-ghost">Get in Touch</a>
+					</div>
+				</div>
+				<div class="home-photo">
+					<div class="home-photo-aura" aria-hidden="true"></div>
+					<img src="img/hero.PNG" alt="eXdesy portrait">
+				</div>
+			</section>
+
+			<section class="aboutMe" id="aboutMe" aria-labelledby="aboutTitle">
+				<div class="section-header">
+					<div class="aboutMe-title">
+						<h2 id="aboutTitle">About Me.</h2>
+						<span class="section-index">(02)</span>
+					</div>
+				</div>
+				<div class="aboutMe-content"></div>
+			</section>
+
+			<section class="logos" aria-label="Technologies and tools"></section>
+
+			<section class="awards" id="awards" aria-labelledby="awardsTitle">
+				<div class="awards-title">
+					<h2 id="awardsTitle">Awards &amp; Studies.</h2>
+					<div class="awards-title-photo">
+						<img src="img/hero2.PNG" alt="eXdesy secondary portrait">
+					</div>
+				</div>
+				<div class="awards-content"></div>
+			</section>
+
+			<section class="works" id="works" aria-labelledby="worksTitle">
+				<div class="works-title">
+					<div class="works-title-left">
+						<h2 id="worksTitle">Latest Works.</h2>
+						<span class="section-index">(03)</span>
+					</div>
+					<a href="https://github.com/eXdesy" target="_blank" rel="noopener noreferrer" class="pill-button">All Works →</a>
+				</div>
+				<div class="works-content"></div>
+			</section>
+
+			<section class="opinions" id="opinions" aria-label="Testimonials">
+				<blockquote class="opinion-quote" id="opinionQuote"></blockquote>
+				<div class="opinions-slider" id="opinionsSlider"></div>
+			</section>
+
+			<section class="insights" id="insights" aria-labelledby="insightsTitle">
+				<div class="insights-title">
+					<div class="insights-title-left">
+						<h2 id="insightsTitle">Insights.</h2>
+						<span class="section-index">(04)</span>
+					</div>
+					<a href="https://github.com/eXdesy" target="_blank" rel="noopener noreferrer" class="pill-button">All Insights →</a>
+				</div>
+				<div class="insights-content"></div>
+			</section>
+
+			<section class="scroller" aria-label="Capabilities">
+				<div class="scroll fluid">
+					<h2>eXdesy can&nbsp;</h2>
+					<ul style="--count: 10">
+						<li style="--i: 0">prompt.</li>
+						<li style="--i: 1">solve.</li>
+						<li style="--i: 2">design.</li>
+						<li style="--i: 3">develop.</li>
+						<li style="--i: 4">debug.</li>
+						<li style="--i: 5">optimize.</li>
+						<li style="--i: 6">create.</li>
+						<li style="--i: 7">innovate.</li>
+						<li style="--i: 8">inspire.</li>
+						<li style="--i: 9">do it.</li>
+					</ul>
+				</div>
+			</section>
+
+			<section id="talk" class="talk-section" aria-labelledby="talkTitle">
+				<div class="talk-hub">
+					<div class="talk-hub-header">
+						<span class="talk-hub-kicker">Direct Connect</span>
+						<h2 class="title" id="talkTitle">LETS TALK ;)</h2>
+						<p class="talk-hub-subtitle">Skip the boring forms. Slide into my DMs directly — let's build something unforgettable.</p>
+					</div>
+					<div class="talk-channels">
+						<a href="https://t.me/exdesy" target="_blank" rel="noopener noreferrer" class="talk-channel-card talk-telegram">
+							<div class="talk-channel-icon" aria-hidden="true">
+								<svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+							</div>
+							<div class="talk-channel-info">
+								<h3>Telegram</h3>
+								<span>@exdesy · Fast reply</span>
+							</div>
+							<span class="talk-channel-arrow" aria-hidden="true">↗</span>
+						</a>
+
+						<a href="https://www.instagram.com/exdesy.design/" target="_blank" rel="noopener noreferrer" class="talk-channel-card talk-instagram">
+							<div class="talk-channel-icon" aria-hidden="true">
+								<svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+							</div>
+							<div class="talk-channel-info">
+								<h3>Instagram</h3>
+								<span>@exdesy.design · Visuals &amp; DMs</span>
+							</div>
+							<span class="talk-channel-arrow" aria-hidden="true">↗</span>
+						</a>
+					</div>
+					<p class="talk-hub-mail">Prefer email? <a href="mailto:exdesy.design@gmail.com">exdesy.design@gmail.com</a></p>
+				</div>
+			</section>
+		</main>
+
+		<footer class="site-footer" id="footer">
+			<div class="footer-grid">
+				<div class="footer-col">
+					<h2>Network</h2>
+					<ul>
+						<li><a href="https://www.instagram.com/exdesy.design/" target="_blank" rel="noopener noreferrer"><img src="img/instagram.png" alt="" aria-hidden="true"> Instagram</a></li>
+						<li><a href="https://github.com/eXdesy" target="_blank" rel="noopener noreferrer"><img src="img/github.png" alt="" aria-hidden="true"> GitHub</a></li>
+						<li><a href="https://www.behance.net/exdesydesign" target="_blank" rel="noopener noreferrer"><img src="img/behance.png" alt="" aria-hidden="true"> Behance</a></li>
+					</ul>
+				</div>
+				<div class="footer-col">
+					<h2>Contact</h2>
+					<ul>
+						<li><a href="mailto:exdesy.design@gmail.com">exdesy.design@gmail.com</a></li>
+					</ul>
+				</div>
+			</div>
+			<div class="copyright">
+				<a href="#home">© eXdesy</a>
+			</div>
+		</footer>
+	</div>
+</body>
 </html>

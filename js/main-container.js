@@ -1,43 +1,37 @@
+async function fetchXML(url) {
+	const response = await fetch(url);
+	if (!response.ok) {
+		throw new Error(`Failed to load ${url}: ${response.status}`);
+	}
+	const xmlText = await response.text();
+	return new DOMParser().parseFromString(xmlText, "application/xml");
+}
+
 /* ABOUT ME CONTAINER LOADER */
 async function loadAboutMeFromXML(url) {
-	const response = await fetch(url);
-	const xmlText = await response.text();
-	const parser = new DOMParser();
-	const xmlDoc = parser.parseFromString(xmlText, "application/xml");
-	const aboutMe = xmlDoc.querySelectorAll("about");
+	try {
+		const xmlDoc = await fetchXML(url);
+		const aboutMe = xmlDoc.querySelectorAll("about");
+		const aboutMeContentDiv = document.querySelector(".aboutMe-content");
 
-	aboutMe.forEach(about => {
-		const description1 = about.querySelector("description1").textContent;
-		const description2 = about.querySelector("description2").textContent;
-		const description3 = about.querySelector("description3").textContent;
-		createAboutMeBlock(description1, description2, description3);
-	});
+		aboutMe.forEach(about => {
+			["description1", "description2", "description3"].forEach(tag => {
+				const node = about.querySelector(tag);
+				if (node && node.textContent.trim()) {
+					const p = document.createElement("p");
+					p.textContent = node.textContent.trim();
+					aboutMeContentDiv.appendChild(p);
+				}
+			});
+		});
+	} catch (err) {
+		console.error(err);
+	}
 }
-function createAboutMeBlock(description1, description2, description3) {
-	/* aboutMe-content
-	<div class="aboutMe-content">
-		<p>TEXT 1</p>
-		<p>TEXT 2</p>
-		<p>TEXT 3</p>
-	</div>
-	*/
-	let aboutMeContentDiv = document.querySelector(".aboutMe-content");
-	const p1 = document.createElement("p");
-	p1.textContent = description1;
-	const p2 = document.createElement("p");
-	p2.textContent = description2;
-	const p3 = document.createElement("p");
-	p3.textContent = description3;
 
-	aboutMeContentDiv.appendChild(p1);
-	aboutMeContentDiv.appendChild(p2);
-	aboutMeContentDiv.appendChild(p3);
-}
-loadAboutMeFromXML("xml/aboutMe.xml");
-
-/* LOGO SCLIDER */
+/* LOGO SLIDER */
 function createLogoSlider() {
-	const footer = document.querySelector(".logos");
+	const logosContainer = document.querySelector(".logos");
 	const slider = document.createElement("div");
 	slider.className = "logos-slider";
 	const track = document.createElement("div");
@@ -58,242 +52,270 @@ function createLogoSlider() {
 		"git.svg",
 		"github.svg"
 	];
-	
-	const fullLogos = [...logos, ...logos];
-	fullLogos.forEach(file => {
+
+	[...logos, ...logos].forEach(file => {
 		const img = document.createElement("img");
 		img.src = "img/logo/" + file;
 		img.alt = file.replace(/\..+$/, "");
+		img.loading = "lazy";
 		track.appendChild(img);
 	});
 	slider.appendChild(track);
-	footer.appendChild(slider);
+	logosContainer.appendChild(slider);
 }
-createLogoSlider();
 
 /* AWARDS CONTAINER LOADER */
 async function loadAwardsStudiesFromXML(url) {
-	const response = await fetch(url);
-	const xmlText = await response.text();
-	const parser = new DOMParser();
-	const xmlDoc = parser.parseFromString(xmlText, "application/xml");
-	const awardsStudies = xmlDoc.querySelectorAll("awardStudie");
+	try {
+		const xmlDoc = await fetchXML(url);
+		const awardsStudies = xmlDoc.querySelectorAll("awardStudie");
+		const awardsContentDiv = document.querySelector(".awards-content");
 
-	awardsStudies.forEach(awardStudie => {
-		const title = awardStudie.querySelector("title").textContent;
-		const description = awardStudie.querySelector("description").textContent;
-		const link = awardStudie.querySelector("link").textContent;
-		createAwardsStudiesBlock(title, description, link);
-	});
-}
-function createAwardsStudiesBlock(title, description, link) {
-	/* awards-content
-	<div class="awards-content">
-		<div class="awards-content-description">
-			<div class="awards-content-description-text">
-				<h2>TITLE</h2>
-				<p>DESCRIPTION</p>
-			</div>
-			<a href="" class="awards-content-description-button">↗</a>
-		</div>
-	</div>
-	*/
-	let worksContentDiv = document.querySelector(".awards-content");
-	const textDiv = document.createElement("div");
-	textDiv.className = "awards-content-description";
-	const descDiv = document.createElement("div");
-	descDiv.className = "awards-content-description-text";
-	const h3 = document.createElement("h3");
-	h3.textContent = title;
-	const p = document.createElement("p");
-	p.textContent = description;
-	const button = document.createElement("button");
-	button.className = "awards-content-description-button";
-	button.textContent = "↗";
-	button.onclick = () => {
-		window.open(link);
-	};
+		awardsStudies.forEach(awardStudie => {
+			const title = awardStudie.querySelector("title")?.textContent ?? "";
+			const description = awardStudie.querySelector("description")?.textContent ?? "";
+			const link = awardStudie.querySelector("link")?.textContent ?? "#";
 
-	descDiv.appendChild(h3);
-	descDiv.appendChild(p);
-	textDiv.appendChild(descDiv);
-	textDiv.appendChild(button);
-	worksContentDiv.appendChild(textDiv);
+			const item = document.createElement("article");
+			item.className = "awards-content-description";
+
+			const descDiv = document.createElement("div");
+			descDiv.className = "awards-content-description-text";
+
+			const h3 = document.createElement("h3");
+			h3.textContent = title;
+			const p = document.createElement("p");
+			p.textContent = description;
+
+			const anchor = document.createElement("a");
+			anchor.className = "awards-content-description-button";
+			anchor.href = link;
+			anchor.target = "_blank";
+			anchor.rel = "noopener noreferrer";
+			anchor.setAttribute("aria-label", `Open ${title}`);
+			anchor.textContent = "↗";
+
+			descDiv.append(h3, p);
+			item.append(descDiv, anchor);
+			awardsContentDiv.appendChild(item);
+		});
+	} catch (err) {
+		console.error(err);
+	}
 }
-loadAwardsStudiesFromXML("xml/awardsStudies.xml");
 
 /* WORK CONTAINER LOADER */
 async function loadWorksFromXML(url) {
-	const response = await fetch(url);
-	const xmlText = await response.text();
-	const parser = new DOMParser();
-	const xmlDoc = parser.parseFromString(xmlText, "application/xml");
-	const works = xmlDoc.querySelectorAll("work");
+	try {
+		const xmlDoc = await fetchXML(url);
+		const works = xmlDoc.querySelectorAll("work");
+		const worksContentDiv = document.querySelector(".works-content");
 
-	works.forEach(work => {
-		const title = work.querySelector("title").textContent;
-		const description = work.querySelector("description").textContent;
-		const link = work.querySelector("link").textContent;
-		const photo = work.querySelector("photo").textContent;
-		createWorkBlock(title, description, link, photo);
-	});
-}
-function createWorkBlock(title, description, link, photo) {
-	/* works-content
-	<div class="works-content">
-		<div class=-works-content-photo"></div>
-		<div class="works-content-description">
-			<div class="works-content-description-text">
-				<h2>TITLE</h2>
-				<p>DESCRIPTION</p>
-			</div>
-			<button class="works-content-description-button">→</button>
-		</div>
-	</div>
-	*/
-	let worksContentDiv = document.querySelector(".works-content");
-	const photoDiv = document.createElement("div");
-	photoDiv.className = "works-content-photo";
-	if (photo) {
-		photoDiv.style.backgroundImage = `url('${photo}')`;
+		works.forEach(work => {
+			const title = work.querySelector("title")?.textContent ?? "";
+			const description = work.querySelector("description")?.textContent ?? "";
+			const link = work.querySelector("link")?.textContent ?? "#";
+			const photo = work.querySelector("photo")?.textContent ?? "";
+
+			const card = document.createElement("article");
+			card.className = "work-card";
+
+			const photoDiv = document.createElement("div");
+			photoDiv.className = "works-content-photo";
+			if (photo) {
+				photoDiv.style.backgroundImage = `url('${photo}')`;
+			}
+
+			const textDiv = document.createElement("div");
+			textDiv.className = "works-content-description";
+
+			const descDiv = document.createElement("div");
+			descDiv.className = "works-content-description-text";
+
+			const h3 = document.createElement("h3");
+			h3.textContent = title;
+			const p = document.createElement("p");
+			p.textContent = description;
+
+			const anchor = document.createElement("a");
+			anchor.className = "works-content-description-button";
+			anchor.href = link;
+			anchor.target = "_blank";
+			anchor.rel = "noopener noreferrer";
+			anchor.setAttribute("aria-label", `View ${title}`);
+			anchor.textContent = "↗";
+
+			descDiv.append(h3, p);
+			textDiv.append(descDiv, anchor);
+			card.append(photoDiv, textDiv);
+			worksContentDiv.appendChild(card);
+		});
+	} catch (err) {
+		console.error(err);
 	}
-	const textDiv = document.createElement("div");
-	textDiv.className = "works-content-description";
-	const descDiv = document.createElement("div");
-	descDiv.className = "works-content-description-text";
-	const h2 = document.createElement("h2");
-	h2.textContent = title;
-	const p = document.createElement("p");
-	p.textContent = description;
-	const button = document.createElement("button");
-	button.className = "works-content-description-button";
-	button.textContent = "↗";
-	button.onclick = () => {
-		window.open(link);
-	};
-
-	descDiv.appendChild(h2);
-	descDiv.appendChild(p);
-	textDiv.appendChild(descDiv);
-	textDiv.appendChild(button);
-	worksContentDiv.appendChild(photoDiv);
-	worksContentDiv.appendChild(textDiv);
 }
-loadWorksFromXML("xml/works.xml");
 
 /* INSIGHTS CONTAINER LOADER */
 async function loadInsightsFromXML(url) {
-	const response = await fetch(url);
-	const xmlText = await response.text();
-	const parser = new DOMParser();
-	const xmlDoc = parser.parseFromString(xmlText, "application/xml");
-	const insights = xmlDoc.querySelectorAll("insight");
+	try {
+		const xmlDoc = await fetchXML(url);
+		const insights = xmlDoc.querySelectorAll("insight");
+		const insightsContentDiv = document.querySelector(".insights-content");
 
-	insights.forEach(insight => {
-		const title = insight.querySelector("title").textContent;
-		const description = insight.querySelector("description").textContent;
-		const link = insight.querySelector("link").textContent;
-		const photo = insight.querySelector("photo").textContent;
-		createInsightsBlock(title, description, link, photo);
-	});
-}
-function createInsightsBlock(title, description, link, photo) {
-	/* insights-content
-	<div class="insights-content">
-		<div class="insights-content-description">
-			<div class="insights-content-description-photo"></div>
-			<div class="insights-content-description-text">
-				<h2>TITLE</h2>
-				<p>DESCRIPTION</p>
-			</div>
-		</div>
-	</div>
-	*/
-	let insightsContentDiv = document.querySelector(".insights-content");
-	const descDiv = document.createElement("div");
-	descDiv.className = "insights-content-description";
-	const photoDiv = document.createElement("div");
-	photoDiv.className = "insights-content-description-photo";
-	if (photo) {
-		photoDiv.style.backgroundImage = `url('${photo}')`;
+		insights.forEach(insight => {
+			const title = insight.querySelector("title")?.textContent ?? "";
+			const description = insight.querySelector("description")?.textContent ?? "";
+			const photo = insight.querySelector("photo")?.textContent ?? "";
+
+			const card = document.createElement("article");
+			card.className = "insights-content-description";
+
+			const photoDiv = document.createElement("div");
+			photoDiv.className = "insights-content-description-photo";
+			if (photo) {
+				photoDiv.style.backgroundImage = `url('${photo}')`;
+			}
+
+			const textDiv = document.createElement("div");
+			textDiv.className = "insights-content-description-text";
+
+			const h3 = document.createElement("h3");
+			h3.textContent = title;
+			const p = document.createElement("p");
+			p.textContent = description;
+
+			textDiv.append(h3, p);
+			card.append(photoDiv, textDiv);
+			insightsContentDiv.appendChild(card);
+		});
+	} catch (err) {
+		console.error(err);
 	}
-	const textDiv = document.createElement("div");
-	textDiv.className = "insights-content-description-text";
-	const h2 = document.createElement("h2");
-	h2.textContent = title;
-	const p = document.createElement("p");
-	p.textContent = description;
-	
-	textDiv.appendChild(h2);
-	textDiv.appendChild(p);
-	descDiv.appendChild(photoDiv);
-	descDiv.appendChild(textDiv);
-	insightsContentDiv.appendChild(descDiv);
 }
-loadInsightsFromXML("xml/insights.xml");
 
 /* OPINIONS CONTAINER LOADER */
-let currentIndex = 2;
+let currentIndex = 1;
 let opinions = [];
 const slider = document.getElementById("opinionsSlider");
 const quoteEl = document.getElementById("opinionQuote");
 
 async function loadOpinionsFromXML(url) {
-  const response = await fetch(url);
-  const xmlText = await response.text();
-  const parser = new DOMParser();
-  const xmlDoc = parser.parseFromString(xmlText, "application/xml");
-  const opinionNodes = xmlDoc.querySelectorAll("opinion");
+	try {
+		const xmlDoc = await fetchXML(url);
+		const opinionNodes = xmlDoc.querySelectorAll("opinion");
 
-  opinions = Array.from(opinionNodes).map(opinion => ({
-    name: opinion.querySelector("name").textContent,
-    role: opinion.querySelector("role").textContent,
-    photo: opinion.querySelector("photo").textContent,
-    quote: opinion.querySelector("quote").textContent,
-		link: opinion.querySelector("link").textContent
-  }));
+		opinions = Array.from(opinionNodes).map(opinion => ({
+			name: opinion.querySelector("name")?.textContent ?? "",
+			role: opinion.querySelector("role")?.textContent ?? "",
+			photo: opinion.querySelector("photo")?.textContent ?? "",
+			quote: opinion.querySelector("quote")?.textContent ?? "",
+			link: opinion.querySelector("link")?.textContent ?? "#"
+		}));
 
-  updateQuote(opinions[currentIndex].quote);
-  createOpinionsBlock();
+		if (opinions.length > 0) {
+			currentIndex = Math.min(currentIndex, opinions.length - 1);
+			updateQuote(opinions[currentIndex].quote);
+			createOpinionsBlock();
+		}
+	} catch (err) {
+		console.error(err);
+	}
 }
+
 function createOpinionsBlock() {
-  slider.innerHTML = "";
-  const visibleIndexes = [
-    (currentIndex - 1 + opinions.length) % opinions.length,
-    currentIndex,
-    (currentIndex + 1) % opinions.length
-  ];
+	slider.innerHTML = "";
+	const count = Math.min(3, opinions.length);
+	const visibleIndexes = count === 3
+		? [
+			(currentIndex - 1 + opinions.length) % opinions.length,
+			currentIndex,
+			(currentIndex + 1) % opinions.length
+		]
+		: opinions.map((_, idx) => idx);
 
-  visibleIndexes.forEach(i => {
-    const { name, role, photo, quote, link } = opinions[i];
-    const div = document.createElement("div");
-    div.className = "opinion-card" + (i === currentIndex ? " active" : "");
-    div.innerHTML = `
-      <img src="${photo}" alt="${name}">
-      <h2>${name}</h2>
-      <p>${role}</p>
-    `;
+	visibleIndexes.forEach(i => {
+		const { name, role, photo, quote, link } = opinions[i];
+		const card = document.createElement("button");
+		card.type = "button";
+		card.className = "opinion-card" + (i === currentIndex ? " active" : "");
 
-    div.addEventListener("click", () => {
-      if (i === currentIndex) {
-        // клик по активному → открыть LinkedIn
-        window.open(link, name);
-      } else {
-        // клик по боковому → активировать
-        currentIndex = i;
-        updateQuote(quote);
-        createOpinionsBlock();
-      }
-    });
+		const img = document.createElement("img");
+		img.src = photo;
+		img.alt = name;
+		img.loading = "lazy";
 
-    slider.appendChild(div);
-  });
+		const h3 = document.createElement("h3");
+		h3.textContent = name;
+
+		const p = document.createElement("p");
+		p.textContent = role;
+
+		card.append(img, h3, p);
+
+		card.addEventListener("click", () => {
+			if (i === currentIndex) {
+				window.open(link, "_blank", "noopener,noreferrer");
+			} else {
+				currentIndex = i;
+				updateQuote(quote);
+				createOpinionsBlock();
+			}
+		});
+
+		slider.appendChild(card);
+	});
 }
+
 function updateQuote(quote) {
-  quoteEl.style.opacity = 0;
-  setTimeout(() => {
-    quoteEl.textContent = quote || "";
-    quoteEl.style.opacity = 1;
-  }, 200);
+	quoteEl.style.opacity = 0;
+	setTimeout(() => {
+		quoteEl.textContent = quote ? `“${quote}”` : "";
+		quoteEl.style.opacity = 1;
+	}, 180);
 }
-loadOpinionsFromXML("xml/opinions.xml");
+
+/* INIT */
+createLogoSlider();
+Promise.all([
+	loadAboutMeFromXML("xml/aboutMe.xml"),
+	loadAwardsStudiesFromXML("xml/awardsStudies.xml"),
+	loadWorksFromXML("xml/works.xml"),
+	loadInsightsFromXML("xml/insights.xml"),
+	loadOpinionsFromXML("xml/opinions.xml")
+]).then(() => {
+	if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+		gsap.registerPlugin(ScrollTrigger);
+
+		if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+			const revealTargets = [
+				".aboutMe-content p",
+				".awards-content-description",
+				".work-card",
+				".insights-content-description",
+				".opinions",
+				".talk-section .talk-hub"
+			];
+
+			revealTargets.forEach(selector => {
+				const elements = gsap.utils.toArray(selector);
+				if (elements.length === 0) return;
+
+				gsap.from(elements, {
+					y: 32,
+					opacity: 0,
+					duration: 0.7,
+					stagger: 0.1,
+					ease: "power3.out",
+					clearProps: "transform,opacity",
+					scrollTrigger: {
+						trigger: elements[0],
+						start: "top 88%",
+						once: true
+					}
+				});
+			});
+		}
+
+		ScrollTrigger.refresh();
+	}
+});
