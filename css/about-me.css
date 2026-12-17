@@ -1,83 +1,75 @@
+/* ------------------------------  ABOUT ME  ------------------------------ */
 .aboutMe {
+	padding-block: var(--section-py);
 	display: flex;
 	flex-direction: column;
-	justify-content: center;
-	color: inherit;
-
-	min-height: 100vh;
-	width: 100%;
-	margin: auto;
-	padding-block: var(--padding-size);
-	font-size: var(--font-size);
+	gap: var(--space-md);
 }
+
 .aboutMe-title {
-	display: flex;
-	flex-direction: row;
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.6rem;
 }
-.aboutMe-title h2 {
-	font-size: 3em;
-}
-.aboutMe-title-index {
-	color: var(--grey-color);
 
-	font-size: 1.5em;
+.aboutMe-title h2 {
+	font-size: var(--text-2xl);
 }
+
 .aboutMe-content {
 	display: flex;
 	flex-direction: column;
-
-	width: 50vw;
-	gap: 20px;
-	font-size: 1.4em;
+	gap: var(--space-sm);
+	max-width: 68ch;
+	font-size: var(--text-lg);
+	line-height: 1.7;
 }
 
-/* LOGO STYLE */
+/* ------------------------------  LOGOS MARQUEE  ------------------------------ */
 .logos {
-  overflow: hidden;
-	
+	overflow: hidden;
 	width: 100%;
-	padding-block: var(--padding-size);
+	padding-block: var(--space-lg);
+	mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+	-webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
 }
+
 .logos-slider {
-  display: flex;
-  align-items: center;
-  position: relative;
-
+	display: flex;
+	align-items: center;
 	width: 100%;
 }
-.logos-track {
-  display: flex;
-  width: fit-content;
-  animation: scroll 30s linear infinite;
 
-  gap: 60px;
+.logos-track {
+	display: flex;
+	align-items: center;
+	width: max-content;
+	gap: clamp(2rem, 4vw, 4rem);
+	animation: scroll 30s linear infinite;
 }
+
+.logos-track:hover {
+	animation-play-state: paused;
+}
+
 .logos-track img {
 	filter: var(--invert-color);
-  opacity: 0.5;
-  transition: opacity 0.3s ease;
-
-	height: 50px;
+	opacity: 0.55;
+	height: clamp(32px, 4vw, 48px);
+	width: auto;
+	transition: opacity 0.3s ease, transform 0.3s ease;
 }
+
 .logos-track img:hover {
-  opacity: 1;
-}
-@keyframes scroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+	opacity: 1;
+	transform: scale(1.08);
 }
 
-@media (max-width: 1080px) {
-	.logos {
-		padding-block: calc(var(--padding-size) / 2);
+@keyframes scroll {
+	0% {
+		transform: translateX(0);
 	}
-}
-@media (max-width: 480px) {
-	.aboutMe {
-		padding-top: calc(var(--index) * 2);
+	100% {
+		transform: translateX(-50%);
 	}
 }

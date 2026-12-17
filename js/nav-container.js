@@ -1,138 +1,114 @@
-/* IMAGE SCROLLER */
-window.addEventListener('load', () => {
-  const photo = document.querySelector('.home-photo');
-  const aboutMe = document.querySelector('.aboutMe');
-
-  if (photo && aboutMe) {
-		const photoTop = photo.getBoundingClientRect().top + window.scrollY;
-		const aboutMeTop = aboutMe.getBoundingClientRect().top + window.scrollY;
-
-    gsap.to(photo, {
-      y: () => {
-        const aboutMeHeight = aboutMe.offsetHeight;
-        const targetY = (aboutMeTop + aboutMeHeight / 2) - photoTop - photo.offsetHeight / 2.6;
-        return targetY;
-      },
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '.home',
-        start: 'top top',
-        endTrigger: aboutMe,
-        end: 'top top',
-				scrub: 1,
-				invalidateOnRefresh: true,
-			}
-    });
-  }
-});
-
 /* NAV MENU */
-const menuToggle = $('#navMenuWrapperToggle');
-const bar = menuToggle.find('.nav-menu-wrapper-toggle-bar');
-const barTop = menuToggle.find('.nav-menu-wrapper-toggle-bar.top');
-const barMiddle = menuToggle.find('.nav-menu-wrapper-toggle-bar.middle');
-const barBottom = menuToggle.find('.nav-menu-wrapper-toggle-bar.bottom');
+const menuToggle = document.getElementById('navMenuWrapperToggle');
+const bar = menuToggle.querySelectorAll('.nav-menu-wrapper-toggle-bar');
+const barTop = menuToggle.querySelector('.nav-menu-wrapper-toggle-bar.top');
+const barMiddle = menuToggle.querySelector('.nav-menu-wrapper-toggle-bar.middle');
+const barBottom = menuToggle.querySelector('.nav-menu-wrapper-toggle-bar.bottom');
 
-const navMenuContent = $('.nav-menu-content')
-const navMenuContentList = navMenuContent.find('.nav-menu-content-list li')
-
-const navMenuContentOverlay = document.querySelector('.nav-menu-content-overlay')
+const navMenuContent = document.getElementById('navMenuContent');
+const navMenuContentList = navMenuContent.querySelectorAll('.nav-menu-content-list li');
+const navMenuContentOverlay = document.querySelector('.nav-menu-content-overlay');
 
 const tl = gsap.timeline({ paused: true, reversed: true });
 tl
-	// Немного сужает верхнюю и нижнюю линии
-	.to([barTop, barBottom], { width: '30px', ease: 'power2.out' }, 0)
-	// Поворачивает всю иконку меню на 90° и убирает фон
-	.to(menuToggle, { rotate: 90, backgroundColor: 'transparent', ease: 'power2.out' }, 0.1)
-	// Верхняя линия поворачивается на 45° и двигается в центр — часть крестика
-	.to(barTop, { rotate: 45, y: 0, ease: 'power2.out' }, 0.1)
-	// Средняя линия просто исчезает — чтобы освободить место для крестика
-	.to(barMiddle, { opacity: 0, ease: 'power2.out' }, 0.1)
-	// Нижняя линия поворачивается на -45° — вторая часть крестика
-	.to(barBottom, { rotate: -45, y: 0, ease: 'power2.out' }, 0.1)
-	// Задаётся чёрный цвет для всех линий
-	.to(bar, { backgroundColor: 'var(--black-color)', ease: 'power2.out' }, 0.1)
-	
-	// Отображается всё меню: делается видимым, активным, с чёрным текстом
+  .to([barTop, barBottom], { width: '24px', duration: 0.22, ease: 'power2.out' }, 0)
+  .to(menuToggle, { rotate: 90, backgroundColor: 'transparent', duration: 0.22, ease: 'power2.out' }, 0.04)
+  .to(barTop, { rotate: 45, y: 8, duration: 0.22, ease: 'power2.out' }, 0.04)
+  .to(barMiddle, { opacity: 0, duration: 0.18, ease: 'power2.out' }, 0.04)
+  .to(barBottom, { rotate: -45, y: -8, duration: 0.22, ease: 'power2.out' }, 0.04)
+  .to(bar, { backgroundColor: 'var(--black-color)', duration: 0.22, ease: 'power2.out' }, 0.04)
   .to(navMenuContent, {
     opacity: 1,
     visibility: 'visible',
     pointerEvents: 'auto',
-    color: 'var(--black-color)',
+    duration: 0.25,
     ease: 'power2.out'
-  }, 0.3)
-	// Элементы списка меню появляются с поочерёдной анимацией (stagger).
-	.to(navMenuContentList, {
-		opacity: 1,
-		y: 0,
-		stagger: 0.1,
-		ease: "power3.out"
-	}, 0.4)
+  }, 0.08)
+  .to(navMenuContentList, {
+    opacity: 1,
+    y: 0,
+    stagger: 0.05,
+    duration: 0.25,
+    ease: 'power3.out'
+  }, 0.12)
+  .to(navMenuContentOverlay, {
+    opacity: 1,
+    pointerEvents: 'auto',
+    duration: 0.25,
+    onStart: () => {
+      document.body.classList.add('overlay-open');
+      menuToggle.setAttribute('aria-expanded', 'true');
+      navMenuContent.setAttribute('aria-hidden', 'false');
+    },
+    ease: 'power2.out'
+  }, 0.04);
 
-	// Показывается затемнённый фон, и добавляются классы на <body> для ограничения прокрутки
-	.to(navMenuContentOverlay, {
-		opacity: 1,
-		onStart: () => {
-			document.body.classList.add('nav-menu-content-overlay-scroll');
-			document.body.classList.add('overlay-open');
-		},
-		ease: 'power2.out'
-	}, 0.1)
-;
+tl.eventCallback('onReverseComplete', () => {
+  document.body.classList.remove('overlay-open');
+  menuToggle.setAttribute('aria-expanded', 'false');
+  navMenuContent.setAttribute('aria-hidden', 'true');
+  if (navMenuContentOverlay) {
+    navMenuContentOverlay.style.pointerEvents = 'none';
+  }
+});
 
-// Когда меню закрывается, удаляются классы у <body>, чтобы снова разрешить прокрутку
-tl.eventCallback("onReverseComplete", () => {
-	document.body.classList.remove('nav-menu-content-overlay-scroll');
-	document.body.classList.remove('overlay-open');
-});
-// При клике на бургер: если анимация в начальном состоянии — запускаем, иначе — обратно
-menuToggle.on('click', () => {
-  tl.reversed() ? tl.play() : tl.reverse();
-});
-// При клике на ссылку в меню — закрываем меню
-$('.nav-menu-content-list li a, .nav-menu-wrapper-button').on('click', () => {
+function closeMenu() {
   if (!tl.reversed()) {
     tl.reverse();
   }
-});
-
-/* THEME CHANGER */
-const themeToggleBtn = document.getElementById("temaToggle");
-let isDark = true;
-themeToggleBtn.addEventListener("click", () => {
-  const root = document.documentElement;
-  if (isDark) {
-		document.body.style.backgroundImage = "url('img/bgWhite.jpg')";
-		root.style.setProperty('--white-color', '#2d2d2d');
-    root.style.setProperty('--black-color', '#e7e7e0');
-    root.style.setProperty('--invert-color', 'brightness(0) invert(0)');
-    themeToggleBtn.textContent = '🌙';
-  } else {
-		document.body.style.backgroundImage = "url('img/bgBlack.jpg')";
-		root.style.setProperty('--white-color', '#e7e7e0');
-    root.style.setProperty('--black-color', '#2d2d2d');
-    root.style.setProperty('--invert-color', 'brightness(0) invert(1)');
-    themeToggleBtn.textContent = '☀️';
-  }
-  isDark = !isDark;
-});
-
-function scrollToTalk() {
-  const el = document.getElementById('talk');
-  if (el) {
-    el.scrollIntoView({ behavior: 'smooth' });
-  }
 }
 
-document.getElementById("talkForm").addEventListener("submit", function (e) {
-  e.preventDefault();
-
-  const emailInput = this.email.value.trim();
-  const messageInput = this.message.value.trim();
-
-  const subject = encodeURIComponent("LETS TALK ;)");
-  const body = encodeURIComponent(`Email: ${emailInput}\n\nMessage:\n${messageInput}`);
-  const to = "exdesy.design@email.com";
-
-  window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+menuToggle.addEventListener('click', () => {
+  tl.reversed() ? tl.play() : tl.reverse();
 });
+
+if (navMenuContentOverlay) {
+  navMenuContentOverlay.addEventListener('click', closeMenu);
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeMenu();
+  }
+});
+
+document.querySelectorAll('.nav-menu-content-list li a, .nav-menu-wrapper-button').forEach((el) => {
+  el.addEventListener('click', closeMenu);
+});
+
+/* SCROLL PROGRESS BAR (rAF throttled) */
+const scrollProgress = document.querySelector('.scroll-progress');
+if (scrollProgress) {
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+        scrollProgress.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+}
+
+/* HERO ENTRANCE */
+if (typeof gsap !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  gsap.from('.home-title > *', {
+    y: 22,
+    opacity: 0,
+    duration: 0.65,
+    stagger: 0.08,
+    ease: 'power3.out',
+    clearProps: 'transform,opacity'
+  });
+  gsap.from('.home-photo', {
+    scale: 0.94,
+    opacity: 0,
+    duration: 0.75,
+    delay: 0.1,
+    ease: 'power3.out',
+    clearProps: 'transform,opacity'
+  });
+}

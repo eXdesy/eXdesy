@@ -1,285 +1,216 @@
+/* ------------------------------  WORKS SECTION  ------------------------------ */
 .works {
+	padding-block: var(--section-py);
 	display: flex;
 	flex-direction: column;
-	justify-content: center;
-	color: inherit;
-
-	margin: auto;
-	min-height: 100vh;
-	width: 100%;
-	padding-block: var(--padding-size);
-	font-size: var(--font-size);
-	gap: calc(var(--index) * 1.5);
+	gap: var(--space-lg);
 }
+
 .works-title {
 	display: flex;
-	flex-direction: row;
+	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
+	gap: var(--space-sm);
 }
+
 .works-title-left {
-	display: flex;
-	flex-direction: row;
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.6rem;
 }
+
 .works-title-left h2 {
-	font-size: 3em;
+	font-size: var(--text-2xl);
 }
-.works-title-index {
-	color: var(--grey-color);
 
-	font-size: 1.5em;
-}
-.works-title-arrow {
-	display: flex;
-  align-items: center;
-	text-align: center;
-  justify-content: center;
-	background-color: var(--white-color);
-	color: var(--black-color);
-	cursor: pointer;
-	font-family: outfit;
-  transition: transform 0.3s ease;
-  border: 2px solid var(--grey-color);
-
-	font-size: 1.5em;
-	border-radius: 50px;
-	padding: 1rem 2rem;
-}
-.works-title-arrow:hover {
-	background-color: var(--black-color);
-	color: var(--white-color);
-}
-.works-title-arrow:active {
-	transform: var(--transform-scale);
-}
 .works-content {
 	display: flex;
 	flex-direction: column;
-
-	gap: 20px;
+	gap: var(--space-lg);
 }
-.works-content-description {
+
+.work-card {
 	display: flex;
-	flex-direction: row;
-	justify-content: center;
-	align-items: center;
-
-	width: 90vw;
-	gap: 20px;
-	padding-bottom: 50px;
+	flex-direction: column;
+	gap: var(--space-md);
+	padding: var(--space-md);
+	border-radius: var(--radius-card);
+	background: var(--card-bg);
+	border: 1px solid var(--border-subtle);
+	transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
+
+.work-card:hover {
+	border-color: var(--border-glow);
+	background: var(--card-bg-hover);
+	transform: translateY(-4px);
+	box-shadow: 0 24px 48px -20px rgba(124, 58, 237, 0.28);
+}
+
 .works-content-photo {
+	width: 100%;
+	aspect-ratio: 2 / 1;
+	border-radius: calc(var(--radius-card) - 4px);
 	background-repeat: no-repeat;
 	background-size: cover;
 	background-position: center;
 	background-color: var(--grey-color);
-	
-	width: 90vw;
-	aspect-ratio: 2 / 1;
-	border-radius: 20px;
+	overflow: hidden;
+	transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+.work-card:hover .works-content-photo {
+	transform: scale(1.015);
+}
+
+.works-content-description {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-md);
+}
+
 .works-content-description-text {
 	display: flex;
 	flex-direction: column;
+	gap: 0.5rem;
+	max-width: 72ch;
+}
 
-	width: 100%;
-	gap: 10px;
+.works-content-description-text h3 {
+	font-size: var(--text-xl);
 }
-.works-content-description-text h2 {
-	font-size: 1.5em;
-}
+
 .works-content-description-text p {
-	font-size: 1em;
+	font-size: var(--text-base);
+	color: var(--grey-color);
 }
+
 .works-content-description-button {
-	display: flex;
-  align-items: center;
-	text-align: center;
-  justify-content: center;
+	flex-shrink: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
 	border: 2px solid var(--grey-color);
 	background-color: var(--white-color);
 	color: var(--black-color);
 	cursor: pointer;
-	font-family: outfit;
-  transition: transform 0.3s ease;
-
-	font-size: 1.5em;
-	width: 100px;
-  height: 50px;
-	border-radius: 50px;
-	padding: 1rem 2rem;
+	font-family: outfit, system-ui, sans-serif;
+	font-size: var(--text-lg);
+	min-width: 64px;
+	min-height: 48px;
+	border-radius: var(--radius-pill);
+	padding: 0.65rem 1.5rem;
+	transition: transform 0.2s ease, background-color 0.25s ease, color 0.25s ease;
 }
+
 .works-content-description-button:hover {
 	background-color: var(--black-color);
 	color: var(--white-color);
 }
+
 .works-content-description-button:active {
 	transform: var(--transform-scale);
 }
 
-/* OPINIONS STYLE */
+/* ------------------------------  OPINIONS SECTION  ------------------------------ */
 .opinions {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: var(--white-color);
-  margin: auto;
-  width: 100%;
-  padding-block: var(--padding-size);
-  gap: calc(var(--index) * 2);
-  text-align: center;
-}
-.opinion-quote {
-  font-size: 1.5em;
-  max-width: 80vw;
-  min-height: 15vh;
-  transition: opacity 0.4s ease;
-  line-height: 1.6;
-}
-.opinions-slider {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-	gap: 4em;
-	max-width: 100%;
-  width: 100%;
-}
-.opinion-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+	padding-block: var(--section-py);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-lg);
 	text-align: center;
-	justify-content: flex-start;
-  gap: 0.5em;
-  transition: transform 0.4s ease, opacity 0.4s ease;
-  transform: scale(0.95);
-  opacity: 0.5;
-  flex: 0 0 220px;
-  max-width: 220px;
-  cursor: pointer;
 }
+
+.opinion-quote {
+	font-size: var(--text-lg);
+	max-width: 62ch;
+	min-height: 4.5em;
+	line-height: 1.65;
+	transition: opacity 0.3s ease;
+}
+
+.opinions-slider {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 220px));
+	justify-content: center;
+	gap: var(--space-md);
+	width: 100%;
+}
+
+.opinion-card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: 0.5rem;
+	padding: var(--space-sm);
+	border-radius: var(--radius-card);
+	border: 1px solid transparent;
+	background: transparent;
+	color: var(--white-color);
+	transition: transform 0.3s ease, opacity 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+	transform: scale(0.96);
+	opacity: 0.55;
+	cursor: pointer;
+}
+
+.opinion-card:hover {
+	opacity: 0.85;
+}
+
 .opinion-card.active {
-  transform: scale(1);
-  opacity: 1;
+	transform: scale(1);
+	opacity: 1;
+	border-color: var(--border-subtle);
+	background: rgba(154, 154, 154, 0.08);
 }
+
 .opinion-card img {
-  width: 100px;
-  height: 100px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 2px solid var(--grey-color);
+	width: clamp(68px, 10vw, 96px);
+	height: clamp(68px, 10vw, 96px);
+	object-fit: cover;
+	border-radius: 50%;
+	border: 2px solid var(--grey-color);
 }
-.opinion-card h2 {
-  font-size: 1.5em;
-  font-weight: 600;
-  margin: 0;
-  line-height: 1.2;
+
+.opinion-card h3 {
+	font-size: var(--text-base);
+	font-weight: 700;
+	line-height: 1.25;
 }
+
 .opinion-card p {
-  font-size: 1em;
-  color: var(--grey-color);
-  margin: 0;
+	font-size: var(--text-sm);
+	color: var(--grey-color);
 }
 
-@media (max-width: 1080px) {
-	.works-content-description {
-		flex-wrap: wrap;
-		text-align: center;
-		width: 100%;
-	}
-	.works-content-description-text h2 {
-		font-size: 2em;
-	}
-	.works-content-description-text p {
-		font-size: 1.5em;
-	}
-	.works-content-description-button {
-		width: 100%;
-		height: 70px;
+/* ------------------------------  RESPONSIVE WORKS & OPINIONS  ------------------------------ */
+@media (max-width: 768px) {
+	.works-content-photo {
+		aspect-ratio: 16 / 10;
 	}
 
-	.opinions {
-		padding-bottom: calc(var(--padding-size) * 2);
+	.works-content-description {
+		flex-direction: column;
+		align-items: flex-start;
 	}
-  .opinion-quote {
-    font-size: 2em;
-  }
+
 	.opinions-slider {
-    gap: 4em;
-  }
-  .opinion-card {
-    flex: 0 0 200px;
-    max-width: 200px;
-    height: 160px;
-  }
-  .opinion-card img {
-		width: 150px;
-		height: 150px;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-xs);
 	}
-	.opinion-card h2 {
-		font-size: 2em;
-	}
-	.opinion-card p {
-		font-size: 2em;
+
+	.opinion-card {
+		padding: 0.5rem 0.25rem;
 	}
 }
 
 @media (max-width: 480px) {
-	.works-title {
-		width: 100%;
-		gap: 10px;
-	}
-	.works-title-left {
-		margin: auto;
-	}
-	.works-title-arrow {
-		width: 55%;
-		height: 40px;
-	}
-	.works-content-description {
-		flex-wrap: wrap;
-		text-align: center;
-		width: 100%;
-		padding-bottom: 20px;
-	}
-	.works-content-photo {
-		aspect-ratio: 1 / 1;
-		background-position: left;
-	}
-	.works-content-description-text h2 {
-		font-size: 2em;
-	}
-	.works-content-description-text p {
-		font-size: 1.5em;
-	}
-	.works-content-description-button {
-		width: 100%;
-		height: 40px;
-	}
-	
-	.opinions {
-		padding-bottom: calc(var(--padding-size) * 2);
-	}
-  .opinion-quote {
-    font-size: 1em;
-  }
-  .opinions-slider {
-    gap: 2em;
-  }
-  .opinion-card {
-    flex: 0 0 100px;
-    max-width: 100px;
-    height: 160px;
-  }
-  .opinion-card img {
-    width: 80px;
-    height: 80px;
-  }
-	.opinion-card h2 {
-		font-size: 1em;
-	}
-	.opinion-card p {
-		font-size: 1em;
+	.opinions-slider {
+		grid-template-columns: 1fr;
+		max-width: 280px;
 	}
 }
