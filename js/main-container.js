@@ -287,6 +287,22 @@ Promise.all([
 		gsap.registerPlugin(ScrollTrigger);
 		ScrollTrigger.config({ ignoreMobileResize: true });
 
+		const scrollArea = document.querySelector(".scroll");
+		const items = scrollArea?.querySelectorAll("ul li");
+		if (scrollArea && items.length > 0) {
+			gsap.set(items, { opacity: i => (i !== 0 ? 0.25 : 1) });
+			const dimmer = gsap.timeline()
+				.to(Array.from(items).slice(1), { opacity: 1, stagger: 0.5 })
+				.to(Array.from(items).slice(0, -1), { opacity: 0.25, stagger: 0.5 }, 0);
+			ScrollTrigger.create({
+				trigger: scrollArea,
+				start: "top center",
+				end: "bottom center",
+				animation: dimmer,
+				scrub: 0.25
+			});
+		}
+
 		if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 			const revealTargets = [
 				".aboutMe-content p",
