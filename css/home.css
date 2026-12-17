@@ -35,14 +35,14 @@
 	height: 8px;
 	border-radius: 50%;
 	background: #10b981;
-	box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+	box-shadow: 0 0 0 0 #10b981b3;
 	animation: pulseDot 2s infinite;
 }
 
 @keyframes pulseDot {
-	0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-	70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-	100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+	0% { box-shadow: 0 0 0 0 #10b981b3; }
+	70% { box-shadow: 0 0 0 8px #10b98100; }
+	100% { box-shadow: 0 0 0 0 #10b98100; }
 }
 
 .home-title h1 {
@@ -80,7 +80,7 @@
 	width: 110%;
 	aspect-ratio: 1;
 	border-radius: 50%;
-	background: radial-gradient(circle, rgba(124, 58, 237, 0.28) 0%, rgba(6, 182, 212, 0.14) 40%, transparent 70%);
+	background: radial-gradient(circle, #7c3aed47 0%, #06b6d424 40%, transparent 70%);
 	z-index: -1;
 	pointer-events: none;
 }
@@ -89,8 +89,8 @@
 	width: 100%;
 	max-width: clamp(240px, 34vw, 460px);
 	height: auto;
-	mask-image: radial-gradient(ellipse 72% 72% at 50% 48%, #000 38%, rgba(0, 0, 0, 0.45) 70%, transparent 100%);
-	-webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 48%, #000 38%, rgba(0, 0, 0, 0.45) 70%, transparent 100%);
+	mask-image: radial-gradient(ellipse 72% 72% at 50% 28%, #000 38%, #00000073 70%, transparent 100%);
+	-webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 28%, #000 38%, #00000073 70%, transparent 100%);
 	animation: heroFloat 5s ease-in-out infinite alternate;
 }
 
@@ -114,7 +114,7 @@
 	padding: clamp(1.75rem, 4vw, 3.5rem);
 	max-width: 900px;
 	margin-inline: auto;
-	box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.5);
+	box-shadow: 0 24px 50px -24px #00000080;
 }
 
 .talk-hub-header {
@@ -125,18 +125,10 @@
 	gap: var(--space-xs);
 }
 
-.talk-hub-kicker {
-	font-size: var(--text-sm);
-	font-weight: 700;
-	text-transform: uppercase;
-	letter-spacing: 0.12em;
-	color: var(--accent-2);
-}
-
 .talk-hub .title {
 	font-size: var(--text-2xl);
 	font-weight: 700;
-	background: var(--accent-gradient);
+	background: var(--white-color);
 	background-clip: text;
 	-webkit-background-clip: text;
 	-webkit-text-fill-color: transparent;
@@ -160,7 +152,7 @@
 	gap: var(--space-sm);
 	padding: 1.25rem 1.5rem;
 	border-radius: var(--radius-card);
-	background: rgba(255, 255, 255, 0.03);
+	background: #ffffff08;
 	border: 1px solid var(--border-subtle);
 	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
 }
@@ -171,13 +163,13 @@
 }
 
 .talk-telegram:hover {
-	border-color: rgba(34, 158, 217, 0.7);
-	box-shadow: 0 18px 36px -16px rgba(34, 158, 217, 0.45);
+	border-color: #229ed9b3;
+	box-shadow: 0 18px 36px -16px #229ed973;
 }
 
 .talk-instagram:hover {
-	border-color: rgba(236, 72, 153, 0.7);
-	box-shadow: 0 18px 36px -16px rgba(236, 72, 153, 0.45);
+	border-color: #ec4899b3;
+	box-shadow: 0 18px 36px -16px #ec489973;
 }
 
 .talk-channel-icon {
