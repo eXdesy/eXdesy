@@ -45,7 +45,7 @@
 	border-color: var(--border-glow);
 	background: var(--card-bg-hover);
 	transform: translateY(-4px);
-	box-shadow: 0 24px 48px -20px rgba(124, 58, 237, 0.28);
+	box-shadow: 0 24px 48px -20px #7c3aed47;
 }
 
 .works-content-photo {
@@ -165,7 +165,7 @@
 	transform: scale(1);
 	opacity: 1;
 	border-color: var(--border-subtle);
-	background: rgba(154, 154, 154, 0.08);
+	background: #9a9a9a14;
 }
 
 .opinion-card img {
