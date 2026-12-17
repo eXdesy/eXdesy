@@ -276,13 +276,6 @@ function updateQuote(quote) {
 
 /* INIT */
 createLogoSlider();
-loadAboutMeFromXML("xml/aboutMe.xml"),
-loadAwardsStudiesFromXML("xml/awardsStudies.xml"),
-loadWorksFromXML("xml/works.xml"),
-loadInsightsFromXML("xml/insights.xml"),
-loadOpinionsFromXML("xml/opinions.xml")
-
-
 Promise.all([
 	loadAboutMeFromXML("xml/aboutMe.xml"),
 	loadAwardsStudiesFromXML("xml/awardsStudies.xml"),

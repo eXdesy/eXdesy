@@ -76,7 +76,7 @@ document.querySelectorAll('.nav-menu-content-list li a, .nav-menu-wrapper-button
   el.addEventListener('click', closeMenu);
 });
 
-/* SCROLL PROGRESS BAR (rAF throttled) 
+/* SCROLL PROGRESS BAR (rAF throttled) */
 const scrollProgress = document.querySelector('.scroll-progress');
 if (scrollProgress) {
   let ticking = false;
@@ -92,7 +92,7 @@ if (scrollProgress) {
     }
   }, { passive: true });
 }
-*/
+
 /* HERO ENTRANCE */
 if (typeof gsap !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   gsap.from('.home-title > *', {
